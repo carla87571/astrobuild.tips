@@ -1,19 +1,39 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Card from "../components/Card.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Social from "../components/Social.svelte";
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('tips').then(posts => 
+	posts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime())
+);
 ---
 
 <Layout title="Welcome to Astro.">
 	<main>
-		<h1>Welcome to <span class="text-gradient">Astro</span></h1>
-		<p class="instructions">
-			To get started, open the directory <code>src/pages</code> in your project.<br
-			/>
-			<strong>Code Challenge:</strong> Tweak the "Welcome to Astro" message above.
-		</p>
+		<Header title="AstroBuild.tips"/>
+		<Hero />
+		
 		<ul role="list" class="link-card-grid">
-			<Card title="Hello Astro" time="2024-05-07" tags="javascript" />
+			{
+				posts.map((item) => (
+					<Card
+						slug={item.slug}
+						title={item.data.title}
+						time={item.data.pubDate.toISOString().split("T")[0]}
+						tags={item.data.tags}
+					/>
+				))
+			}
+
+			
 		</ul>
+		
+		<div class="social-container">
+			<Social client:load />
+		</div>
 	</main>
 </Layout>
 
@@ -22,19 +42,14 @@ import Card from "../components/Card.astro";
 		margin: auto;
 		padding: 1.5rem;
 		max-width: 60ch;
+		margin-bottom: 4rem;
 	}
-	h1 {
-		font-size: 3rem;
-		font-weight: 800;
-		margin: 0;
+	
+	.social-container {
+		margin-top: 3rem;
+		text-align: center;
 	}
-	.text-gradient {
-		background-image: var(--accent-gradient);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-size: 400%;
-		background-position: 0%;
-	}
+	
 	.instructions {
 		line-height: 1.6;
 		margin: 1rem 0;

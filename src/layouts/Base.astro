@@ -1,0 +1,22 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import "../styles/global.css";
+
+export interface Props {
+    title: string;
+}
+const { title } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+    <BaseHead title={title} description="A collection of tips and tricks for Astro Build" />    
+<body class="bg-slate-900 text-slate-400">
+    <div class="block max-w-xl p-4 md:p-8 mx-auto mt-4">
+        <div class="bg-white shadow rounded-lg p-4">
+            <slot />
+        </div>
+        
+    </div>
+    
+</body>
+</html>
